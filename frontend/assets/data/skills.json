@@ -1,0 +1,10 @@
+[
+  {"id":"dev101","title":"Full-Stack Web Development","category":"Development","description":"Build responsive web apps using modern stacks.","price":199.0,"rating":4.8,"featured":true,"image":"assets/images/placeholder.svg"},
+  {"id":"ux201","title":"UI/UX Design Sprint","category":"Design","description":"Rapid prototyping and user testing for your product.","price":149.0,"rating":4.7,"featured":true,"image":"assets/images/placeholder.svg"},
+  {"id":"ml301","title":"Machine Learning Coaching","category":"Data Science","description":"One-on-one mentorship to build ML models.","price":249.0,"rating":4.9,"featured":true,"image":"assets/images/placeholder.svg"},
+  {"id":"seo102","title":"SEO Optimization","category":"Marketing","description":"Improve your search rankings and visibility.","price":99.0,"rating":4.5,"featured":false,"image":"assets/images/placeholder.svg"},
+  {"id":"pm401","title":"Agile Project Management","category":"Management","description":"Scrum, Kanban, and delivery excellence.","price":179.0,"rating":4.6,"featured":true,"image":"assets/images/placeholder.svg"},
+  {"id":"sec501","title":"App Security Review","category":"Security","description":"Threat modeling and mitigation guidance.","price":299.0,"rating":4.8,"featured":false,"image":"assets/images/placeholder.svg"},
+  {"id":"ai101","title":"AI Strategy Workshop","category":"Consulting","description":"Identify high-ROI AI opportunities.","price":399.0,"rating":4.7,"featured":true,"image":"assets/images/placeholder.svg"},
+  {"id":"vid110","title":"Video Editing Masterclass","category":"Media","description":"Edit like a pro: color, sound, effects.","price":129.0,"rating":4.4,"featured":false,"image":"assets/images/placeholder.svg"}
+]

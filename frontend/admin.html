@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin – SkillMarket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-200 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/80 dark:bg-gray-900/75 backdrop-blur border-b border-gray-200/70 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2 font-semibold">
+          <img src="assets/images/logo.svg" class="w-8 h-8" alt="logo" />
+          <span>SkillMarket</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="marketplace.html">Marketplace</a>
+          <a href="admin.html" class="text-indigo-600">Admin</a>
+          <a href="reports.html">Reports</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html">Profile</a>
+          <a href="cart.html" class="relative">Cart <span class="absolute -top-3 -right-4 text-[10px] bg-indigo-600 text-white rounded-full px-1.5 py-0.5 hidden" data-cart-count>0</span></a>
+          <button data-theme-toggle class="px-3 py-1 rounded border">Theme</button>
+        </nav>
+        <button class="md:hidden px-3 py-1 rounded border" data-mobile-toggle>Menu</button>
+      </div>
+      <div class="md:hidden hidden pb-4" data-mobile-menu>
+        <nav class="flex flex-col gap-2 text-sm">
+          <a href="marketplace.html">Marketplace</a>
+          <a href="admin.html">Admin</a>
+          <a href="reports.html">Reports</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html">Profile</a>
+          <a href="cart.html">Cart</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <h1 class="text-2xl font-bold mb-6">Admin Dashboard</h1>
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2">
+          <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
+            <table class="min-w-full text-sm">
+              <thead class="bg-gray-100 dark:bg-gray-800/50">
+                <tr>
+                  <th class="text-left px-4 py-3">ID</th>
+                  <th class="text-left px-4 py-3">Skill</th>
+                  <th class="text-left px-4 py-3">Category</th>
+                  <th class="text-left px-4 py-3">Price</th>
+                  <th class="text-left px-4 py-3">Rating</th>
+                  <th class="text-left px-4 py-3">Flags</th>
+                  <th class="text-right px-4 py-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body" class="bg-white dark:bg-gray-900"></tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="lg:col-span-1 p-6 rounded-xl bg-white dark:bg-gray-800 shadow-soft">
+          <h2 class="font-semibold mb-4">Create Skill</h2>
+          <form id="create-skill-form" class="space-y-3">
+            <input name="title" placeholder="Title" class="w-full px-3 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800"/>
+            <input name="category" placeholder="Category" class="w-full px-3 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800"/>
+            <textarea name="description" placeholder="Description" class="w-full px-3 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800"></textarea>
+            <input name="price" type="number" step="0.01" placeholder="Price" class="w-full px-3 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800"/>
+            <input name="rating" type="number" step="0.1" min="1" max="5" placeholder="Rating" class="w-full px-3 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800"/>
+            <input name="image" placeholder="Image URL (optional)" class="w-full px-3 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800"/>
+            <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" name="featured"/> Featured</label>
+            <button class="w-full mt-2 px-6 py-3 rounded-lg text-white btn-gradient">Add Skill</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-auto py-8 border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm">© <span id="year"></span> SkillMarket</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    Admin.renderTable();
+    Admin.bindCreateForm();
+  </script>
+</body>
+</html>

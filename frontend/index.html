@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillMarket – Decentralized Skill Marketplace</title>
+  <meta name="description" content="Discover, buy, and sell skills in a decentralized marketplace." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/images/logo.svg" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-200 min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/80 dark:bg-gray-900/75 backdrop-blur border-b border-gray-200/70 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2 font-semibold">
+          <img src="assets/images/logo.svg" class="w-8 h-8" alt="logo" />
+          <span>SkillMarket</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="marketplace.html" class="hover:text-indigo-600">Marketplace</a>
+          <a href="admin.html" class="hover:text-indigo-600">Admin</a>
+          <a href="reports.html" class="hover:text-indigo-600">Reports</a>
+          <a href="about.html" class="hover:text-indigo-600">About</a>
+          <a href="contact.html" class="hover:text-indigo-600">Contact</a>
+          <a href="profile.html" class="hover:text-indigo-600">Profile</a>
+          <a href="cart.html" class="relative">
+            Cart
+            <span class="absolute -top-3 -right-4 text-[10px] bg-indigo-600 text-white rounded-full px-1.5 py-0.5 hidden" data-cart-count>0</span>
+          </a>
+          <button data-theme-toggle class="px-3 py-1 rounded border border-gray-300 dark:border-gray-700">Theme</button>
+        </nav>
+        <button class="md:hidden px-3 py-1 rounded border" data-mobile-toggle>Menu</button>
+      </div>
+      <div class="md:hidden hidden pb-4" data-mobile-menu>
+        <nav class="flex flex-col gap-2 text-sm">
+          <a href="marketplace.html" class="hover:text-indigo-600">Marketplace</a>
+          <a href="admin.html" class="hover:text-indigo-600">Admin</a>
+          <a href="reports.html" class="hover:text-indigo-600">Reports</a>
+          <a href="about.html" class="hover:text-indigo-600">About</a>
+          <a href="contact.html" class="hover:text-indigo-600">Contact</a>
+          <a href="profile.html" class="hover:text-indigo-600">Profile</a>
+          <a href="cart.html" class="hover:text-indigo-600">Cart</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="gradient-hero">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight">
+            Buy and Sell Skills, Not Just Products
+          </h1>
+          <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-xl">
+            A decentralized marketplace where creators and experts monetize their skills directly.
+          </p>
+          <div class="mt-6 flex gap-3">
+            <a href="marketplace.html" class="px-6 py-3 rounded-lg text-white btn-gradient shadow-soft">Explore Marketplace</a>
+            <a href="#featured" class="px-6 py-3 rounded-lg border border-gray-300 dark:border-gray-700">See Featured</a>
+          </div>
+        </div>
+        <div class="card-glass rounded-2xl p-6 shadow-soft">
+          <img src="assets/images/placeholder.svg" alt="hero" class="rounded-xl w-full h-64 object-cover" />
+          <div class="mt-4 grid grid-cols-3 gap-3 text-center text-sm">
+            <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow-soft">
+              <div class="text-2xl font-bold text-indigo-600">2k+</div>
+              <div>Skills</div>
+            </div>
+            <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow-soft">
+              <div class="text-2xl font-bold text-indigo-600">1.2k</div>
+              <div>Creators</div>
+            </div>
+            <div class="p-4 rounded-lg bg-white dark:bg-gray-800 shadow-soft">
+              <div class="text-2xl font-bold text-indigo-600">4.9</div>
+              <div>Avg Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold mb-6">Popular Categories</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <a href="marketplace.html#Development" class="p-4 rounded-xl bg-white dark:bg-gray-800 shadow-soft text-center hover:shadow-md">Development</a>
+        <a href="marketplace.html#Design" class="p-4 rounded-xl bg-white dark:bg-gray-800 shadow-soft text-center hover:shadow-md">Design</a>
+        <a href="marketplace.html#Data%20Science" class="p-4 rounded-xl bg-white dark:bg-gray-800 shadow-soft text-center hover:shadow-md">Data Science</a>
+        <a href="marketplace.html#Marketing" class="p-4 rounded-xl bg-white dark:bg-gray-800 shadow-soft text-center hover:shadow-md">Marketing</a>
+        <a href="marketplace.html#Management" class="p-4 rounded-xl bg-white dark:bg-gray-800 shadow-soft text-center hover:shadow-md">Management</a>
+        <a href="marketplace.html#Security" class="p-4 rounded-xl bg-white dark:bg-gray-800 shadow-soft text-center hover:shadow-md">Security</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Carousel -->
+  <section id="featured" class="py-12 bg-gray-100 dark:bg-gray-800/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold">Featured Skills</h2>
+        <div class="flex items-center gap-2">
+          <button id="prev" class="px-3 py-1 rounded border">Prev</button>
+          <button id="next" class="px-3 py-1 rounded border">Next</button>
+        </div>
+      </div>
+      <div class="carousel-track flex overflow-x-auto no-scrollbar" id="featured-skills"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto py-10 border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <img src="assets/images/logo.svg" class="w-10 h-10 mb-2" alt="logo" />
+        <p>Decentralized Skill Marketplace. Author: Ronith.</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-3">
+        <a href="marketplace.html">Marketplace</a>
+        <a href="admin.html">Admin</a>
+        <a href="reports.html">Reports</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+      <div class="text-gray-500">© <span id="year"></span> SkillMarket</div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    App.mountFeatured();
+    const track = document.getElementById('featured-skills');
+    document.getElementById('prev').onclick = () => track.scrollBy({left:-300, behavior:'smooth'});
+    document.getElementById('next').onclick = () => track.scrollBy({left:300, behavior:'smooth'});
+  </script>
+</body>
+</html>

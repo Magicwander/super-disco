@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile – SkillMarket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-200 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/80 dark:bg-gray-900/75 backdrop-blur border-b border-gray-200/70 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2 font-semibold">
+          <img src="assets/images/logo.svg" class="w-8 h-8" alt="logo" />
+          <span>SkillMarket</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="marketplace.html">Marketplace</a>
+          <a href="admin.html">Admin</a>
+          <a href="reports.html">Reports</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html" class="text-indigo-600">Profile</a>
+          <a href="cart.html" class="relative">Cart <span class="absolute -top-3 -right-4 text-[10px] bg-indigo-600 text-white rounded-full px-1.5 py-0.5 hidden" data-cart-count>0</span></a>
+          <button data-theme-toggle class="px-3 py-1 rounded border">Theme</button>
+        </nav>
+        <button class="md:hidden px-3 py-1 rounded border" data-mobile-toggle>Menu</button>
+      </div>
+      <div class="md:hidden hidden pb-4" data-mobile-menu>
+        <nav class="flex flex-col gap-2 text-sm">
+          <a href="marketplace.html">Marketplace</a>
+          <a href="admin.html">Admin</a>
+          <a href="reports.html">Reports</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html">Profile</a>
+          <a href="cart.html">Cart</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid md:grid-cols-3 gap-8">
+        <aside class="md:col-span-1 p-6 rounded-xl bg-white dark:bg-gray-800 shadow-soft">
+          <h2 class="font-semibold mb-4">Profile</h2>
+          <div class="space-y-2 text-sm">
+            <div><span class="text-gray-500">Name:</span> <span id="name">Guest</span></div>
+            <div><span class="text-gray-500">Email:</span> <span id="email">guest@example.com</span></div>
+          </div>
+          <button id="edit" class="mt-4 px-4 py-2 rounded border">Edit</button>
+        </aside>
+        <div class="md:col-span-2">
+          <h3 class="text-xl font-semibold mb-4">Recent Orders</h3>
+          <div id="orders" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-auto py-8 border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm">© <span id="year"></span> SkillMarket</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const ordersEl = document.getElementById('orders');
+    const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    if (!orders.length) ordersEl.innerHTML = '<div class="text-gray-500">No orders yet. Explore the <a class="text-indigo-600" href="marketplace.html">marketplace</a>.</div>';
+    orders.forEach(o => {
+      const d = new Date(o.date);
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-xl bg-white dark:bg-gray-800 shadow-soft';
+      card.innerHTML = `<div class="flex items-center justify-between"><div>
+        <div class="font-semibold">Order on ${d.toDateString()}</div>
+        <div class="text-sm text-gray-500">User: ${o.user}</div></div>
+        <div class="font-bold text-indigo-600">${App.currency(o.total)}</div></div>`;
+      ordersEl.appendChild(card);
+    });
+    document.getElementById('edit').onclick = () => alert('Editing profile is not implemented in this demo.');
+  </script>
+</body>
+</html>
