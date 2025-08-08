@@ -1,0 +1,27 @@
+/* Custom styles to complement Tailwind */
+:root { --brand: #6366f1; }
+
+html { scroll-behavior: smooth; }
+
+.card-glass {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.6);
+}
+.dark .card-glass {
+  background: rgba(17,24,39,0.6);
+}
+
+.shadow-soft { box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+
+.gradient-hero {
+  background-image: radial-gradient(ellipse at top left, rgba(99,102,241,.25), transparent 40%),
+                    radial-gradient(ellipse at bottom right, rgba(236,72,153,.2), transparent 40%);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+}
+
+/* Simple carousel */
+.carousel-track { scroll-snap-type: x mandatory; }
+.carousel-item { scroll-snap-align: start; }
